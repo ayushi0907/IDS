@@ -1,0 +1,63 @@
+{
+    "email": {
+        "enabled": true,
+        "smtp_server": "smtp.gmail.com",
+        "smtp_port": 587,
+        "username": "",
+        "password": "",
+        "recipient": "",
+        "min_severity": "HIGH"
+    },
+    "telegram": {
+        "enabled": false,
+        "bot_token": "",
+        "chat_id": ""
+    },
+    "detection": {
+        "port_scan_threshold": 50,
+        "port_scan_unique_threshold": 30,
+        "syn_flood_threshold": 100,
+        "brute_force_threshold": 10,
+        "dos_threshold": 1000
+    },
+    "blocking": {
+        "duration_seconds": 600,
+        "auto_block": true
+    },
+    "logging": {
+        "log_file": "ids.log",
+        "db_file": "ids.db"
+    },
+    "suppression_rules": [
+        {
+            "type": "LDAP_INJECTION",
+            "suppress_private_ips": true,
+            "enabled": true,
+            "_comment": "Suppress LDAP injection alerts from internal/private IPs (normal AD traffic)"
+        }
+    ],
+    "signature_engine": {
+        "min_confidence_threshold": 0.50,
+        "enabled_signatures": {
+            "SQL_INJECTION": true,
+            "XSS_ATTACK": true,
+            "PATH_TRAVERSAL": true,
+            "COMMAND_INJECTION": true,
+            "FILE_UPLOAD_ATTACK": true,
+            "LDAP_INJECTION": true,
+            "XXE_ATTACK": true,
+            "EXPLOIT_PAYLOAD": true,
+            "RCE_ATTACK": true,
+            "SSRF_ATTACK": true
+        }
+    },
+    "ai": {
+        "enabled": true,
+        "provider": "openrouter",
+        "api_key_env": "OPENROUTER_API_KEY",
+        "model": "stepfun/step-3.5-flash:free",
+        "max_tokens": 600,
+        "cache_ttl_seconds": 300,
+        "auto_analyze_severity": "HIGH"
+    }
+}

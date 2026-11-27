@@ -1,0 +1,73 @@
+# ============================================
+# FortressX IDPS — Docker Compose
+# One command to run everything
+# ============================================
+# Usage:
+#   docker compose up -d          # Start in background
+#   docker compose logs -f        # View logs
+#   docker compose down           # Stop everything
+#   docker compose up --build     # Rebuild & start
+
+services:
+  # ---- FortressX IDPS (API + Dashboard) ----
+  fortressx:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fortressx-idps
+    restart: unless-stopped
+
+    ports:
+      - "8080:8080"     # HTTP API + Dashboard
+      - "8443:8443"     # HTTPS (if SSL configured)
+
+    # Network capabilities for packet capture & IPS
+    cap_add:
+      - NET_RAW          # Required: packet capture (scapy)
+      - NET_ADMIN        # Optional: IPS mode (iptables blocking)
+    network_mode: host   # Required: see real network traffic
+    # NOTE: network_mode: host makes 'ports' mapping ineffective on Linux.
+    # The container binds directly to host ports 8080/8443.
+    # On macOS/Windows Docker Desktop, remove network_mode and use ports mapping instead.
+
+    environment:
+      - ENABLE_AUTH=true
+      - JWT_EXPIRE_MINUTES=1440
+      # Uncomment and set your API keys:
+      # - ABUSEIPDB_API_KEY=your_key
+      # - VIRUSTOTAL_API_KEY=your_key
+      # - OPENROUTER_API_KEY=your_key
+
+    volumes:
+      # Persist data across container restarts
+      - fortressx-data:/app/data
+      - fortressx-db:/app
+      - fortressx-logs:/app/logs
+
+      # Mount custom .env (optional — override defaults)
+      # - ./.env:/app/.env:ro
+
+      # Mount SSL certs (optional — enable HTTPS)
+      # - ./certs:/app/certs:ro
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+# ---- Named Volumes ----
+volumes:
+  fortressx-data:
+    driver: local
+  fortressx-db:
+    driver: local
+  fortressx-logs:
+    driver: local

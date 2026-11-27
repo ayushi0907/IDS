@@ -1,0 +1,70 @@
+# ===== Environment & Secrets =====
+.env
+.env.local
+.env.production
+.env.*.local
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+*.whl
+
+# ===== Database =====
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# ===== Logs =====
+*.log
+logs/
+
+# ===== ML Models (large binaries) =====
+data/models/*.joblib
+data/models/*.pkl
+data/models/*.h5
+
+# ===== Reports (generated) =====
+data/reports/*.json
+data/reports/*.csv
+data/reports/*.pdf
+data/reports/*.xlsx
+
+# ===== Audit logs (generated) =====
+data/audit/*.log
+
+# ===== IDE & Editor =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ===== Node (frontend in web/) =====
+web/node_modules/
+web/dist/
+web/.vite/
+
+# ===== OS files =====
+desktop.ini
+*.lnk
+
+# ===== Orchids =====
+.orchids/
+
+# ===== SSL/TLS Certificates (private keys!) =====
+certs/
+*.key
+*.crt
+*.pem
+
+# ===== PCAP Captures (large binaries) =====
+pcap_logs/

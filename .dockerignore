@@ -1,0 +1,53 @@
+# ===== Git =====
+.git
+.gitignore
+.gitattributes
+
+# ===== Dependencies (will be installed in container) =====
+web/node_modules
+__pycache__
+*.pyc
+*.pyo
+*.egg-info
+
+# ===== IDE =====
+.vscode
+.idea
+.orchids
+*.swp
+*.swo
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== Database (rebuilt in container) =====
+*.db
+*.db-journal
+
+# ===== Logs (container creates its own) =====
+*.log
+logs/
+
+# ===== Secrets =====
+.env
+.env.local
+.env.production
+certs/
+
+# ===== Docker (don't copy these INTO the image) =====
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# ===== Docs (not needed in image) =====
+*.md
+!README.md
+LICENSE
+
+# ===== Tests =====
+test_*.py
+
+# ===== Build artifacts =====
+web/dist
